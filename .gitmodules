@@ -1,0 +1,3 @@
+[submodule "flyos"]
+	path = flyos
+	url = https://gitee.com/yangyang__zhang_admin/flyos-standard.git

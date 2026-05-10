@@ -1,0 +1,54 @@
+{
+    "version":  3,
+    "configurePresets":  [
+                             {
+                                 "name":  "base",
+                                 "hidden":  true,
+                                 "generator":  "Ninja",
+                                 "binaryDir":  "${sourceDir}/build/${presetName}",
+                                 "cacheVariables":  {
+                                                        "CMAKE_EXPORT_COMPILE_COMMANDS":  "ON"
+                                                    }
+                             },
+                             {
+                                 "name":  "arm-gcc",
+                                 "inherits":  "base",
+                                 "hidden":  true,
+                                 "toolchainFile":  "${sourceDir}/cmake/toolchains/arm-none-eabi-gcc.cmake"
+                             },
+                             {
+                                 "name":  "embedfire-debug",
+                                 "inherits":  "arm-gcc",
+                                 "displayName":  "EmbedFire STM32F429 Debug",
+                                 "description":  "Debug build for EmbedFire STM32F429 Board",
+                                 "binaryDir":  "${sourceDir}/build/embedfire-debug",
+                                 "cacheVariables":  {
+                                                        "BOARD":  "embedfire_stm32f429",
+                                                        "CMAKE_BUILD_TYPE":  "Debug",
+                                                        "USE_FLYOS":  "ON"
+                                                    }
+                             },
+                             {
+                                 "name":  "embedfire-release",
+                                 "inherits":  "arm-gcc",
+                                 "displayName":  "EmbedFire STM32F429 Release",
+                                 "description":  "Release build for EmbedFire STM32F429 Board",
+                                 "binaryDir":  "${sourceDir}/build/embedfire-release",
+                                 "cacheVariables":  {
+                                                        "BOARD":  "embedfire_stm32f429",
+                                                        "CMAKE_BUILD_TYPE":  "Release",
+                                                        "USE_FLYOS":  "ON"
+                                                    }
+                             }
+                         ],
+    "buildPresets":  [
+                         {
+                             "name":  "embedfire-debug",
+                             "configurePreset":  "embedfire-debug"
+                         },
+                         {
+                             "name":  "embedfire-release",
+                             "configurePreset":  "embedfire-release"
+                         }
+                     ]
+}

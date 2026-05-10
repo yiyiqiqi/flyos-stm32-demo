@@ -1,0 +1,83 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug (J-Link)",
+      "type": "cortex-debug",
+      "request": "launch",
+      "servertype": "jlink",
+      "cwd": "${workspaceFolder}",
+      "executable": "${workspaceFolder}/build/embedfire-debug/boards/embedfire_stm32f429/STM32_Template.elf",
+      "device": "STM32F429IG",
+      "interface": "swd",
+      "runToEntryPoint": "main",
+      "svdFile": "${workspaceFolder}/STM32F429x.svd",
+      "preLaunchTask": "Build",
+      "showDevDebugOutput": "parsed",
+      "serverpath": "D:/Develop/NXP/S32DS3.6.2/Drivers/Segger/JLinkGDBServerCL.exe",
+      "armToolchainPath": "${config:cortex-debug.armToolchainPath}",
+      "gdbPath": "${config:cortex-debug.gdbPath}",
+      "swoConfig": {
+        "enabled": false
+      },
+      "preLaunchCommands": [
+        "set mem inaccessible-by-default off",
+        "set $DBGMCU_CR = 0xE0042004",
+        "set {int}$DBGMCU_CR = {int}$DBGMCU_CR | 0x07"
+      ],
+      "postAttachCommands": [
+        "monitor reset"
+      ],
+      "overrideLaunchCommands": [
+        "monitor halt",
+        "monitor reset",
+        "load",
+        "monitor reset halt"
+      ],
+      "rttConfig": {
+        "enabled": false
+      },
+      "serverArgs": [
+        "-endian",
+        "little",
+        "-speed",
+        "4000",
+        "-noir",
+        "-nohalt"
+      ]
+    },
+    {
+      "name": "Debug (ST-Link)",
+      "type": "cortex-debug",
+      "request": "launch",
+      "servertype": "openocd",
+      "cwd": "${workspaceFolder}",
+      "executable": "${workspaceFolder}/build/embedfire-debug/boards/embedfire_stm32f429/STM32_Template.elf",
+      "configFiles": [
+        "interface/stlink.cfg",
+        "target/stm32f4x.cfg"
+      ],
+      "svdFile": "${workspaceFolder}/STM32F429x.svd",
+      "runToEntryPoint": "main",
+      "showDevDebugOutput": "none",
+      "preLaunchTask": "Build",
+      "armToolchainPath": "${config:cortex-debug.armToolchainPath}",
+      "gdbPath": "${config:cortex-debug.gdbPath}"
+    },
+    {
+      "name": "Attach (J-Link)",
+      "type": "cortex-debug",
+      "request": "attach",
+      "servertype": "jlink",
+      "cwd": "${workspaceFolder}",
+      "executable": "${workspaceFolder}/build/embedfire-debug/boards/embedfire_stm32f429/STM32_Template.elf",
+      "device": "STM32F429IG",
+      "interface": "swd",
+      "svdFile": "${workspaceFolder}/STM32F429x.svd",
+      "showDevDebugOutput": "parsed",
+      "serverpath": "D:/Develop/NXP/S32DS3.6.2/Drivers/Segger/JLinkGDBServerCL.exe",
+      "armToolchainPath": "${config:cortex-debug.armToolchainPath}",
+      "gdbPath": "${config:cortex-debug.gdbPath}"
+    }
+  ]
+}

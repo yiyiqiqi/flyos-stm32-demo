@@ -1,0 +1,46 @@
+{
+  "cmake.useCMakePresets": "always",
+  "cmake.configureOnOpen": false,
+  "cmake.defaultConfigurePreset": "embedfire-debug",
+  "cmake.defaultBuildPreset": "embedfire-debug",
+  "cmake.buildArgs": [
+    "-j",
+    "10"
+  ],
+  "cortex-debug.armToolchainPath": "D:/Develop/STM32/STM32CubeCLT_1.18.0/GNU-tools-for-STM32/bin",
+  "cortex-debug.openocdPath": "${env:OPENOCD}",
+  "cortex-debug.gdbPath": "D:/Develop/STM32/STM32CubeCLT_1.18.0/GNU-tools-for-STM32/bin/arm-none-eabi-gdb.exe",
+  "cortex-debug.JLinkGDBServerPath": "D:/Develop/NXP/S32DS3.6.2/Drivers/Segger/JLinkGDBServerCL.exe",
+  "C_Cpp.default.compileCommands": "${workspaceFolder}/build/embedfire-debug/compile_commands.json",
+  "C_Cpp.default.intelliSenseMode": "gcc-arm",
+  "C_Cpp.errorSquiggles": "enabled",
+  "files.associations": {
+    "*.h": "c",
+    "*.c": "c",
+    "*.ld": "linkerscript",
+    "*.s": "arm",
+    "*.cmake": "cmake",
+    "CMakeLists.txt": "cmake"
+  },
+  "files.exclude": {
+    "**/.git": true,
+    "**/.svn": true,
+    "**/.hg": true,
+    "**/CVS": true,
+    "**/.DS_Store": true,
+    "**/build": false
+  },
+  "search.exclude": {
+    "**/build": true,
+    "**/.vscode": true,
+    "**/Drivers": false
+  },
+  "editor.formatOnSave": false,
+  "editor.tabSize": 4,
+  "editor.insertSpaces": true,
+  "editor.detectIndentation": false,
+  "files.eol": "\n",
+  "terminal.integrated.defaultProfile.windows": "PowerShell",
+  "git.enabled": true,
+  "git.autofetch": true
+}

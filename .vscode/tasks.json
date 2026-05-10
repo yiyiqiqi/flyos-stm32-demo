@@ -1,0 +1,146 @@
+{
+  // VSCode 任务配置文件
+  // 定义编译、清理、烧录等常用任务
+  "version": "2.0.0",
+  "tasks": [
+    {
+      // ============================================================
+      // CMake 配置任务 (Configure)
+      // ============================================================
+      "label": "Configure",
+      "type": "shell",
+      "command": "cmake",
+      "args": [
+        "--preset",
+        "embedfire-debug"
+      ],
+      "group": "build",
+      "problemMatcher": [],
+      "detail": "配置CMake项目 (embedfire-debug)",
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      }
+    },
+    {
+      // ============================================================
+      // 编译任务 (Build)
+      // ============================================================
+      "label": "Build",
+      "type": "shell",
+      "command": "cmake",
+      "args": [
+        "--build",
+        "--preset",
+        "embedfire-debug"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": [
+        "$gcc"
+      ],
+      "detail": "编译项目 (embedfire-debug)",
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "clear": false
+      }
+    },
+    {
+      // ============================================================
+      // 清理任务 (Clean)
+      // ============================================================
+      "label": "Clean",
+      "type": "shell",
+      "command": "cmake",
+      "args": [
+        "--build",
+        "--preset",
+        "embedfire-debug",
+        "--target",
+        "clean"
+      ],
+      "group": "build",
+      "problemMatcher": [],
+      "detail": "清理构建产物"
+    },
+    {
+      // ============================================================
+      // 重新编译任务 (Rebuild)
+      // ============================================================
+      "label": "Rebuild",
+      "dependsOrder": "sequence",
+      "dependsOn": [
+        "Clean",
+        "Build"
+      ],
+      "group": "build",
+      "problemMatcher": [],
+      "detail": "清理并重新编译"
+    },
+    {
+      // ============================================================
+      // J-Link 烧录任务 (Flash)
+      // ============================================================
+      "label": "Flash (J-Link)",
+      "type": "shell",
+      "windows": {
+        "command": "${workspaceFolder}\\scripts\\jlink\\flash.bat",
+        "args": ["embedfire-debug", "STM32_Template.elf"]
+      },
+      "linux": {
+        "command": "${workspaceFolder}/scripts/jlink/flash.sh",
+        "args": ["embedfire-debug", "STM32_Template.elf"]
+      },
+      "osx": {
+        "command": "${workspaceFolder}/scripts/jlink/flash.sh",
+        "args": ["embedfire-debug", "STM32_Template.elf"]
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": false
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "new",
+        "clear": true
+      },
+      "detail": "使用JLink烧录固件到STM32F429 (Debug)"
+    },
+    {
+      // ============================================================
+      // 编译并烧录任务 (Build and Flash)
+      // ============================================================
+      "label": "Build and Flash",
+      "dependsOrder": "sequence",
+      "dependsOn": [
+        "Build",
+        "Flash (J-Link)"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": false
+      },
+      "problemMatcher": [],
+      "detail": "编译并烧录固件到STM32F429"
+    },
+    {
+      // ============================================================
+      // 显示固件大小任务 (Show Size)
+      // ============================================================
+      "label": "Show Size",
+      "type": "shell",
+      "command": "arm-none-eabi-size",
+      "args": [
+        "--format=berkeley",
+        "${workspaceFolder}/build/embedfire-debug/boards/embedfire_stm32f429/STM32_Template.elf"
+      ],
+      "group": "build",
+      "problemMatcher": [],
+      "detail": "显示固件大小信息"
+    }
+  ]
+}

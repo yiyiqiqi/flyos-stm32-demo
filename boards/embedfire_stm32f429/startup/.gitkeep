@@ -1,0 +1,16 @@
+# .gitkeep 文件用于保留空目录结构
+#
+# 本目录用于存放启动文件
+#
+# 必需文件：
+#   - startup_stm32f429igtx.s  汇编启动文件
+#
+# 获取方式：
+#   1. 使用 STM32CubeMX 生成
+#   2. 从 STM32CubeF4/Drivers/CMSIS/Device/ST/STM32F4xx/Source/Templates/gcc 复制
+#   3. 从 ST 官方仓库下载
+#
+# 说明：
+#   - 启动文件负责初始化堆栈指针、中断向量表
+#   - 在跳转到 main() 之前初始化 .data 和 .bss 段
+#   - 不同编译器（GCC/IAR/Keil）的启动文件不同，本项目使用 GCC 版本
